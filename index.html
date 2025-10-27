@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AestheticHub - Çok Temalı Dekor</title>
+<style>
+  /* Genel Ayarlar */
+  body {
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.5s, color 0.5s;
+  }
+  header {
+    text-align:center;
+    padding:2rem 1rem 1rem;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    transition: background 0.5s;
+  }
+  h1 { margin:0.5rem 0; font-size:2rem;}
+  p { margin:0; font-size:1rem; color:#666; transition: color 0.5s; }
+
+  /* Kontrol Alanı */
+  .controls {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; padding:1rem;
+    background:#fffaf0; box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  }
+  .controls input, .controls select, .controls button {
+    padding:0.6rem 1rem;
+    border-radius:25px;
+    border:1px solid #ddd;
+    font-size:1rem;
+    outline:none;
+    transition:0.3s;
+  }
+  .controls input:focus { border-color:#e0b47b; box-shadow:0 0 5px #e0b47b;}
+  .controls select:hover, .controls button:hover { border-color:#e0b47b; cursor:pointer; }
+
+  /* Grid */
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:2rem;
+    padding:2rem 1.5rem 4rem;
+  }
+  .card {
+    background:white;
+    border-radius:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    text-align:center;
+    padding:1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform:translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.1);}
+  img { width:100%; border-radius:15px; margin-bottom:1rem;}
+  h2 { font-size:1.2rem; margin-bottom:0.5rem;}
+  a {
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    background-color:#e0b47b;
+    padding:10px 20px;
+    border-radius:25px;
+    margin-top:10px;
+    transition:background 0.3s;
+    font-size:0.95rem;
+  }
+  a:hover { background-color:#d19b5a;}
+
+  /* Footer */
+  footer {text-align:center; padding:1.5rem; font-size:0.9rem; color:#999; background:#fffaf0; transition: background 0.5s, color 0.5s;}
+
+  /* Temalar */
+  body.boho { background:#fffaf0; color:#2b2b2b; }
+  body.boho header, body.boho footer, body.boho .controls { background:#fffaf0; }
+  body.japandi { background:#f4f4f4; color:#333; }
+  body.japandi header, body.japandi footer, body.japandi .controls { background:#e8e8e8; }
+  body.retro { background:#f0e6ff; color:#2a1a5e; }
+  body.retro header, body.retro footer, body.retro .controls { background:#e0d4ff; }
+
+  /* Mobil Uyum */
+  @media(max-width:768px){
+    header {padding:1.5rem 1rem 0.5rem;}
+    h1 {font-size:1.6rem;}
+    p {font-size:0.95rem;}
+    .controls {flex-direction:column;}
+    .controls input,.controls select,.controls button{width:100%; max-width:300px;}
+  }
+</style>
+</head>
+<body class="boho">
+
+<header>
+  <h1>🌿 AestheticHub</h1>
+  <p>Minimal ve estetik dekor fikirleri</p>
+</header>
+
+<section class="controls">
+  <input type="text" id="search" placeholder="Ürün ara...">
+  <select id="category">
+    <option value="all">Tüm Kategoriler</option>
+    <option value="dekorasyon">Dekorasyon</option>
+    <option value="aydinlatma">Aydınlatma</option>
+    <option value="tekstil">Tekstil</option>
+  </select>
+  <button onclick="setTheme('boho')">🌸 Boho</button>
+  <button onclick="setTheme('japandi')">🌿 Japandi</button>
+  <button onclick="setTheme('retro')">✨ Retro</button>
+</section>
+
+<section class="grid" id="productGrid">
+  <div class="card" data-category="aydinlatma">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Ahşap Masa Lambası">
+    <h2>Ahşap Masa Lambası</h2>
+    <p>El yapımı, sıcak ışık veren doğal ahşap masa lambası.</p>
+    <a href="https://www.trendyol.com/" target="_blank">Satın Al</a>
+  </div>
+  <div class="card" data-category="dekorasyon">
+    <img src="https://images.unsplash.com/photo-1616627781345-5e6c295e79d7?w=600" alt="Seramik Vazo">
+    <h2>Seramik Vazo</h2>
+    <p>Modern minimalist tarzda pastel tonlarda dekoratif vazo.</p>
+    <a href="https://www.hepsiburada.com/" target="_blank">Satın Al</a>
+  </div>
+  <div class="card" data-category="tekstil">
+    <img src="https://images.unsplash.com/photo-1616628182503-5a8a3f0b32d8?w=600" alt="Doğal Pamuk Battaniye">
+    <h2>Doğal Pamuk Battaniye</h2>
+    <p>Yumuşak dokulu, sade çizgilere sahip doğal pamuk battaniye.</p>
+    <a href="https://www.amazon.com.tr/" target="_blank">Satın Al</a>
+  </div>
+  <div class="card" data-category="dekorasyon">
+    <img src="https://images.unsplash.com/photo-1600585154207-6a57c2ba07f5?w=600" alt="Duvar Tablosu">
+    <h2>Minimal Duvar Tablosu</h2>
+    <p>Doğal çizgilere sahip minimal sanat tablosu.</p>
+    <a href="https://www.etsy.com/" target="_blank">Satın Al</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 AestheticHub | Affiliate bağlantıları içerebilir 🌸
+</footer>
+
+<script>
+  const searchInput = document.getElementById("search");
+  const categorySelect = document.getElementById("category");
+  const productGrid = document.getElementById("productGrid");
+  const cards = productGrid.getElementsByClassName("card");
+
+  // Arama
+  searchInput.addEventListener("input", ()=> {
+    filterProducts(searchInput.value.toLowerCase(), categorySelect.value);
+  });
+
+  // Kategori
+  categorySelect.addEventListener("change", ()=> {
+    filterProducts(searchInput.value.toLowerCase(), categorySelect.value);
+  });
+
+  function filterProducts(searchValue, categoryValue){
+    for(let card of cards){
+      const title = card.querySelector("h2").innerText.toLowerCase();
+      const category = card.getAttribute("data-category");
+      const matchSearch = title.includes(searchValue);
+      const matchCategory = categoryValue==="all" || category===categoryValue;
+      card.style.display = (matchSearch && matchCategory) ? "block" : "none";
+    }
+  }
+
+  // Tema değiştirme
+  function setTheme(theme){
+    document.body.className = theme;
+  }
+</script>
+</body>
+</html>
